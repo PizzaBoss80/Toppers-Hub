@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIT MISSION CONTROL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-purple: #9d00ff;
+            --arcade-black: #050505;
+            --pixel-font: 'Press Start 2P', cursive;
+            --ui-font: 'Rajdhani', sans-serif;
+        }
+
+        body {
+            background-color: var(--arcade-black);
+            color: white;
+            font-family: var(--ui-font);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 500px;
+            border: 4px solid var(--neon-blue);
+            background: rgba(10, 10, 25, 0.9);
+            padding: 20px;
+            box-shadow: 0 0 20px var(--neon-blue);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-family: var(--pixel-font);
+            font-size: 14px;
+            text-align: center;
+            color: var(--neon-blue);
+            text-shadow: 2px 2px 0px var(--neon-purple);
+            margin-bottom: 25px;
+        }
+
+        .progress-box {
+            border: 2px solid #333;
+            padding: 10px;
+            margin-bottom: 20px;
+            background: #000;
+        }
+
+        .audit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .audit-item {
+            display: flex;
+            align-items: center;
+            background: #111;
+            padding: 10px;
+            border-left: 4px solid #444;
+            cursor: pointer;
+        }
+
+        .audit-item.complete {
+            border-left-color: var(--neon-blue);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-blue);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .complete .checkbox::after {
+            content: "X";
+            font-family: var(--pixel-font);
+            font-size: 12px;
+            color: var(--neon-blue);
+        }
+
+        .btn-sync {
+            width: 100%;
+            background: var(--neon-purple);
+            color: white;
+            font-family: var(--pixel-font);
+            font-size: 12px;
+            padding: 15px;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 0px #4b0082;
+        }
+
+        .btn-sync:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0px #4b0082;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>LIT AUDIT: MISSION LOG</h1>
+    
+    <div class="progress-box">
+        <p style="font-size: 0.8rem; color: var(--neon-blue); margin: 0;">CURRENT RANK: LEADER-IN-TRAINING</p>
+        <div style="height: 10px; background: #222; margin-top: 5px;"><div style="width: 40%; height: 100%; background: var(--neon-blue);"></div></div>
+    </div>
+
+    <div class="audit-list">
+        <div class="audit-item" onclick="this.classList.toggle('complete')">
+            <div class="checkbox"></div>
+            <span>Waste Logs Checked</span>
+        </div>
+        <div class="audit-item" onclick="this.classList.toggle('complete')">
+            <div class="checkbox"></div>
+            <span>High-Price Inventory Logged</span>
+        </div>
+        <div class="audit-item" onclick="this.classList.toggle('complete')">
+            <div class="checkbox"></div>
+            <span>DMR Book Requirements Met</span>
+        </div>
+        <div class="audit-item" onclick="this.classList.toggle('complete')">
+            <div class="checkbox"></div>
+            <span>Sauce & To-Go Stock Verified</span>
+        </div>
+    </div>
+
+    <button class="btn-sync" onclick="syncAudit()">SYNC TO COMMAND (GM)</button>
+</div>
+
+<script>
+    function syncAudit() {
+        const completed = document.querySelectorAll('.complete').length;
+        const total = document.querySelectorAll('.audit-item').length;
+        
+        alert(`MISSION DATA SYNCED!\nScore: ${completed}/${total} Objectives Met.`);
+        // You can add the same mailto: logic here to have it sent to you!
+    }
+</script>
+
+</body>
+</html>
